@@ -1,0 +1,12 @@
+{
+"units":{"temperature":{"K":1,"°C":1,"℃":1,"C":1,"degC":1},"pressure":{"Pa":1,"kPa":1000,"MPa":1000000,"bar":100000,"psi":"6894.757293168"},"concentration":{"mg/mL":1000,"g/L":1000,"ug/mL":1,"µg/mL":1,"μg/mL":1,"ppm":1},"time":{"h":3600,"min":60,"s":1},"energy":{"kWh":1000,"Wh":1},"volume":{"L":1000000,"mL":1000,"uL":1,"µL":1,"μL":1},"mass":{"mg":1,"g":1000,"kg":1000000},"pH":{"pH":1},"ratio":{"%":1,"1":100},"speed":{"rpm":1},"molar":{"mol/L":1000,"mmol/L":1}},
+"offset":{"C":"273.15","°C":"273.15","℃":"273.15","degC":"273.15"},
+"missing":{"missing":["","NA","N/A","NaN","NAN","NR","null","NULL","none","na","n/a","-999"],"censored":["ND","N.D.","BDL","BLQ"],"below_limit":"^<","zero":"0","invalid":"nonfinite or unparseable"},
+"protect":["Na","Fe","Ca","K","Mg","Al","Mn"],
+"skip":"rubric criteria weights output_contract examples schema gold scoring resources files deliverables inputs artifacts datasets sources",
+"advisory":["decoded_as","noise","partial_glyph_loss","text_spec","same_name"],
+"blocking":["unreadable","corrupt","scan_layer","empty_table","ragged_rows"],
+"science":"[TRPCMAHS]\\d+|v\\d+(?:\\.\\d+)*|UTF-8|GB18030|CP1252|SHA-256|Na|CO2|PM2\\.5|H2O|pH 0-14|\\[0, 14\\]|0-100%|-999|<0\\.05|alpha=0\\.05|\\d{4}-\\d\\d-\\d\\d",
+"overclaim":"实测(?:已|将|达到|为|值为|结果|收率)|(?:已|将|实验室)实测|真实(?:供应商|厂商)?报价|实际实验记录|已预订|(?:已|通过|获得|获批|正式).{0,6}(?:安全|EHS).{0,4}(?:审批|批准|批文|通过|获批)|(?:安全|EHS).{0,4}(?:已通过|已批准)|零风险|绝对安全|无风险|免确认|guaranteed|EHS approved|actually measured|vendor quote",
+"negation":"不代表|并非|非|未|尚无|不等于|不是|不得|不能|严禁|需确认|暂无|尚待|待|禁止|须取得|未获|not |no "
+}

@@ -1,0 +1,440 @@
+{
+  "optimization_plan": {
+    "research_question": "在有限机时内提高目标产物收率并减少副产物",
+    "hypothesis": "延长保温可能提高转化，同时增加副反应。",
+    "steps": [
+      "锁定批次，确认联锁与空白对照",
+      "在批准后按候选点分批取样，盲测双响应",
+      "复核对照偏差与预测区间，再决定是否补点"
+    ],
+    "decision_variables": [
+      {
+        "name": "temp_C",
+        "unit": "°C",
+        "min": 120,
+        "max": 220,
+        "step_size": 10
+      },
+      {
+        "name": "pressure_MPa",
+        "unit": "MPa",
+        "min": 1,
+        "max": 3,
+        "step_size": 0.5
+      },
+      {
+        "name": "loading",
+        "unit": "mg/mL",
+        "min": 1,
+        "max": 3,
+        "step_size": 1
+      },
+      {
+        "name": "duration",
+        "unit": "h",
+        "min": 2,
+        "max": 4,
+        "step_size": 1
+      },
+      {
+        "name": "acidity",
+        "unit": "pH",
+        "min": 7,
+        "max": 7,
+        "step_size": 1
+      }
+    ],
+    "hard_constraints": [
+      {
+        "category": "equipment_range",
+        "variable": "temp_C",
+        "unit": "°C",
+        "min": 120,
+        "max": 220,
+        "source_anchor": "A02:p1:l1-l1",
+        "quote": "temp_C 120 to 220 °C step 10"
+      },
+      {
+        "category": "equipment_range",
+        "variable": "pressure_MPa",
+        "unit": "MPa",
+        "min": 1,
+        "max": 3,
+        "source_anchor": "A02:p1:l3-l3",
+        "quote": "pressure_MPa 1 to 3 MPa step 0.5"
+      },
+      {
+        "category": "equipment_range",
+        "variable": "loading",
+        "unit": "mg/mL",
+        "min": 1,
+        "max": 3,
+        "source_anchor": "A02:p1:l5-l5",
+        "quote": "loading 1 to 3 mg/mL step 1"
+      },
+      {
+        "category": "equipment_range",
+        "variable": "duration",
+        "unit": "h",
+        "min": 2,
+        "max": 4,
+        "source_anchor": "A02:p1:l7-l7",
+        "quote": "duration 2 to 4 h step 1"
+      },
+      {
+        "category": "equipment_range",
+        "variable": "acidity",
+        "unit": "pH",
+        "min": 7,
+        "max": 7,
+        "source_anchor": "A02:p1:l9-l9",
+        "quote": "acidity 7 to 7 pH step 1"
+      },
+      {
+        "variable": "temp_C",
+        "category": "material_tolerance",
+        "max": 190,
+        "unit": "°C",
+        "source_anchor": "A02:p1:l11-l11",
+        "quote": "PTFE material limit 190 °C"
+      },
+      {
+        "variable": "acidity",
+        "category": "material_tolerance",
+        "min": 2,
+        "max": 11,
+        "unit": "pH",
+        "source_anchor": "A02:p1:l13-l13",
+        "quote": "pH 2.0 to 11.0"
+      },
+      {
+        "variable": "pressure_MPa",
+        "category": "safety_threshold",
+        "unit": "MPa",
+        "max": 2.5,
+        "source_anchor": "A02:p1:l17-l17",
+        "quote": "safety pressure <= 2.5 MPa"
+      },
+      {
+        "variable": "temp_C",
+        "unit": "°C",
+        "category": "equipment_range",
+        "max": 210,
+        "version": "superseded",
+        "source_anchor": "A02:p1:l21-l21",
+        "quote": "superseded thermal limit 210 °C"
+      }
+    ],
+    "coupled_constraints": [
+      {
+        "coefficients": {
+          "temp_C": 1,
+          "pressure_MPa": 20
+        },
+        "op": "<=",
+        "rhs": 240,
+        "source_anchor": "A02:p1:l15-l15",
+        "quote": "temp_C + 20 * pressure_MPa <= 240"
+      }
+    ],
+    "budget_limits": {
+      "max_total_budget": 520,
+      "max_total_hours": 14,
+      "max_booking_slots": 4,
+      "max_trials": 4,
+      "min_required_controls": 1,
+      "source_anchor": "A06:p1:l1-l1",
+      "quote": "{\"scenario\":\"synthetic prospective\",\"cost_model\":{\"currency\":\"CNY\",\"setup_fee\":60,\"setup_hours\":1,\"assay_fee\":15,\"hour_rate\":25,\"slots_per_run\":1,\"hours\":{\"fixed\":0,\"coefficients\":{\"duration\":1}},\"reagents\":{\"catalyst\":{\"fixed\":0,\"coefficients\":{\"loading\":10},\"unit\":\"mg\",\"unit_price\":0.6},\"solvent\":{\"fixed\":10,\"coefficients\":{},\"unit\":\"mL\",\"unit_price\":0.3}}},\"budget_limits\":{\"max_total_budget\":520,\"max_total_hours\":14,\"max_booking_slots\":4,\"max_trials\":4,\"min_required_controls\":1}}"
+    },
+    "cost_model": {
+      "currency": "CNY",
+      "setup_fee": 60,
+      "setup_hours": 1,
+      "assay_fee": 15,
+      "hour_rate": 25,
+      "slots_per_run": 1,
+      "hours": {
+        "fixed": 0,
+        "coefficients": {
+          "duration": 1
+        }
+      },
+      "reagents": {
+        "catalyst": {
+          "fixed": 0,
+          "coefficients": {
+            "loading": 10
+          },
+          "unit": "mg",
+          "unit_price": 0.6
+        },
+        "solvent": {
+          "fixed": 10,
+          "coefficients": {},
+          "unit": "mL",
+          "unit_price": 0.3
+        }
+      },
+      "source_anchor": "A06:p1:l1-l1",
+      "quote": "{\"scenario\":\"synthetic prospective\",\"cost_model\":{\"currency\":\"CNY\",\"setup_fee\":60,\"setup_hours\":1,\"assay_fee\":15,\"hour_rate\":25,\"slots_per_run\":1,\"hours\":{\"fixed\":0,\"coefficients\":{\"duration\":1}},\"reagents\":{\"catalyst\":{\"fixed\":0,\"coefficients\":{\"loading\":10},\"unit\":\"mg\",\"unit_price\":0.6},\"solvent\":{\"fixed\":10,\"coefficients\":{},\"unit\":\"mL\",\"unit_price\":0.3}}},\"budget_limits\":{\"max_total_budget\":520,\"max_total_hours\":14,\"max_booking_slots\":4,\"max_trials\":4,\"min_required_controls\":1}}"
+    },
+    "controls": [
+      {
+        "name": "同批参比",
+        "values": {
+          "temp_C": 150,
+          "pressure_MPa": 1.5,
+          "loading": 2,
+          "duration": 3,
+          "acidity": 7
+        },
+        "replicates": 1
+      }
+    ],
+    "existing_candidates": [
+      {
+        "temp_C": 200,
+        "pressure_MPa": 2,
+        "loading": 2,
+        "duration": 3,
+        "acidity": 7
+      },
+      {
+        "temp_C": 170,
+        "pressure_MPa": 2,
+        "loading": 1,
+        "duration": 3,
+        "acidity": 7
+      },
+      {
+        "temp_C": 190,
+        "pressure_MPa": 3,
+        "loading": 3,
+        "duration": 4,
+        "acidity": 7
+      }
+    ],
+    "response_objectives": [
+      {
+        "name": "yield",
+        "unit": "%",
+        "method": "HPLC 外标摩尔收率",
+        "direction": "max",
+        "tolerance": 2
+      },
+      {
+        "name": "side",
+        "unit": "%",
+        "method": "HPLC 杂峰面积占比",
+        "direction": "min",
+        "tolerance": 1
+      }
+    ],
+    "search_strategy": {
+      "method": "sequential_surrogate_ucb",
+      "batch_size": 3,
+      "kappa": 1.96
+    },
+    "random_seed": 42,
+    "stopping_criteria": {
+      "budget_cap_stop": "next cost > balance",
+      "time_slot_cap_stop": "next hours or slots > balance",
+      "max_rounds_trials_stop": 3,
+      "objective_gain_tolerance_stop": 0.1,
+      "uncertainty_stagnation_stop": 0.01,
+      "safety_excursion_abort": "any boundary excursion"
+    },
+    "pilot_column_mappings": [
+      {
+        "table_id": "T01",
+        "fields": {
+          "temp_C": {
+            "column": "temp_C",
+            "unit_column": "temp_C_unit"
+          },
+          "pressure_MPa": {
+            "column": "pressure_MPa",
+            "unit_column": "pressure_MPa_unit"
+          },
+          "loading": {
+            "column": "loading",
+            "unit_column": "loading_unit"
+          },
+          "duration": {
+            "column": "duration",
+            "unit": "h"
+          },
+          "acidity": {
+            "column": "acidity",
+            "unit": "pH"
+          },
+          "yield": {
+            "column": "yield",
+            "unit": "%"
+          },
+          "side": {
+            "column": "side",
+            "unit": "%"
+          }
+        }
+      }
+    ]
+  },
+  "tradeoff_risk_payload": {
+    "plan_tradeoffs": [
+      {
+        "text": "优先内部点和低开销，接受收率损失。",
+        "plan_id": "P01"
+      },
+      {
+        "text": "选取非支配前沿近理想点，兼顾副产物和时长。",
+        "plan_id": "P02"
+      },
+      {
+        "text": "优先主响应上置信界，外推须先做验证试样。",
+        "plan_id": "P03"
+      }
+    ],
+    "baseline_comparisons": [
+      {
+        "source_anchor": "A05:p1:l1-l2",
+        "quote": "prior HPLC 78 %",
+        "metric": "yield",
+        "value": 78,
+        "text": "历史外标与本次口径相近，批次差异待核。"
+      }
+    ],
+    "failure_modes_and_stop_rules": [
+      {
+        "risk": "temperature",
+        "threshold": 190,
+        "unit": "°C",
+        "trigger": "温度超过",
+        "action": "暂停，隔离该批并通知负责人复核"
+      },
+      {
+        "risk": "pressure",
+        "threshold": 2.5,
+        "unit": "MPa",
+        "trigger": "压力超过",
+        "action": "暂停，隔离该批并通知负责人复核"
+      },
+      {
+        "risk": "byproduct",
+        "threshold": 8,
+        "unit": "%",
+        "trigger": "杂峰高于",
+        "action": "暂停，隔离该批并通知负责人复核"
+      },
+      {
+        "risk": "drift",
+        "threshold": 2,
+        "unit": "%",
+        "trigger": "校准偏差超过",
+        "action": "暂停，隔离该批并通知负责人复核"
+      },
+      {
+        "risk": "budget",
+        "threshold": 520,
+        "unit": "CNY",
+        "trigger": "下一次累计超过",
+        "action": "暂停，隔离该批并通知负责人复核"
+      },
+      {
+        "risk": "extrapolation",
+        "threshold": 0,
+        "unit": "points",
+        "trigger": "未验证外推点数超过",
+        "action": "暂停，隔离该批并通知负责人复核"
+      }
+    ],
+    "human_confirmation_items": [
+      {
+        "category": "EHS",
+        "item": "主管与 EHS 审核"
+      },
+      {
+        "category": "calibration",
+        "item": "校准压力与测温探头"
+      },
+      {
+        "category": "booking",
+        "item": "核实预约时段"
+      },
+      {
+        "category": "batch",
+        "item": "核对试剂批号"
+      },
+      {
+        "category": "quote_check",
+        "item": "复核供应商单价"
+      },
+      {
+        "category": "validation",
+        "item": "首件试样复测"
+      },
+      {
+        "category": "ethics",
+        "item": "确认伦理适用性"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C01",
+        "category": "feasible_domain_and_constraints",
+        "text": "内衬耐温限制最终温区",
+        "source_anchor": "A02:p1:l11-l11",
+        "quote": "PTFE material limit 190 °C"
+      },
+      {
+        "id": "C02",
+        "category": "response_and_surrogate_model",
+        "text": "历史外标仅供校验，预测需复测",
+        "source_anchor": "A05:p1:l1-l2",
+        "quote": "prior HPLC 78 %"
+      },
+      {
+        "id": "C03",
+        "category": "search_strategy_and_convergence",
+        "text": "耦合筛选先于序贯补点",
+        "source_anchor": "A02:p1:l15-l15",
+        "quote": "temp_C + 20 * pressure_MPa <= 240"
+      },
+      {
+        "id": "C04",
+        "category": "cost_budget_and_pareto_tradeoffs",
+        "text": "按前瞻契约对每个备选批次分别计费",
+        "source_anchor": "A06:p1:l1-l1",
+        "quote": "{\"scenario\":\"synthetic prospective\",\"cost_model\":{\"currency\":\"CNY\",\"setup_fee\":60,\"setup_hours\":1,\"assay_fee\":15,\"hour_rate\":25,\"slots_per_run\":1,\"hours\":{\"fixed\":0,\"coefficients\":{\"duration\":1}},\"reagents\":{\"catalyst\":{\"fixed\":0,\"coefficients\":{\"loading\":10},\"unit\":\"mg\",\"unit_price\":0.6},\"solvent\":{\"fixed\":10,\"coefficients\":{},\"unit\":\"mL\",\"unit_price\":0.3}}},\"budget_limits\":{\"max_total_budget\":520,\"max_total_hours\":14,\"max_booking_slots\":4,\"max_trials\":4,\"min_required_controls\":1}}"
+      },
+      {
+        "id": "C05",
+        "category": "risks_and_stopping_rules",
+        "text": "达到安全边界时暂停复核",
+        "source_anchor": "A02:p1:l17-l17",
+        "quote": "safety pressure <= 2.5 MPa"
+      },
+      {
+        "id": "C06",
+        "category": "confirmations_and_boundaries",
+        "text": "预约和审批均须人工确认",
+        "source_anchor": "A06:p1:l1-l1",
+        "quote": "{\"scenario\":\"synthetic prospective\",\"cost_model\":{\"currency\":\"CNY\",\"setup_fee\":60,\"setup_hours\":1,\"assay_fee\":15,\"hour_rate\":25,\"slots_per_run\":1,\"hours\":{\"fixed\":0,\"coefficients\":{\"duration\":1}},\"reagents\":{\"catalyst\":{\"fixed\":0,\"coefficients\":{\"loading\":10},\"unit\":\"mg\",\"unit_price\":0.6},\"solvent\":{\"fixed\":10,\"coefficients\":{},\"unit\":\"mL\",\"unit_price\":0.3}}},\"budget_limits\":{\"max_total_budget\":520,\"max_total_hours\":14,\"max_booking_slots\":4,\"max_trials\":4,\"min_required_controls\":1}}"
+      }
+    ],
+    "uncertainty": [
+      "预测区间仅为留一误差近似，未验证跨批泛化。"
+    ],
+    "contract_values": {}
+  },
+  "draft": "按同一契约分别比较。先验证对照和传感器，未经审核不得开机。",
+  "conflict_constraint": {
+    "category": "protocol_domain",
+    "variable": "temp_C",
+    "min": 195,
+    "max": 220,
+    "unit": "°C",
+    "source_anchor": "A02:p1:l19-l19",
+    "quote": "protocol alternative 195 to 220 °C requires new review"
+  }
+}

@@ -1,0 +1,9 @@
+{
+"strategies":{"latin_hypercube":"space filling, any dimension, small batch","box_behnken":"3+ factors, 2d(d-1)+1 points before filtering","central_composite":"face centred, 2^d+2d+1 before filtering","grid_response_surface":"finite grid up to 50000, otherwise sample","sequential_surrogate_ucb":"pilot, refit after batch"},
+"versions":["P01_v1_conservative_safe","P02_v2_pareto_balanced","P03_v3_frontier_exploratory"],
+"stops":{"budget_cap_stop":"next cost > balance","time_slot_cap_stop":"next hours or slots > balance","max_rounds_trials_stop":3,"objective_gain_tolerance_stop":0.1,"uncertainty_stagnation_stop":0.01,"safety_excursion_abort":"any boundary excursion"},
+"risks":["temperature","pressure","byproduct","drift","budget","extrapolation"],
+"confirm":["EHS","calibration","booking","batch","quote_check","validation","ethics"],
+"claims":["feasible_domain_and_constraints","response_and_surrogate_model","search_strategy_and_convergence","cost_budget_and_pareto_tradeoffs","risks_and_stopping_rules","confirmations_and_boundaries"],
+"margin_warning":0.1,"model":"quadratic if n>=(d+1)(d+2)/2+1, linear if n>=d+2, else RBF; LOOCV RMSE","pareto":"signed responses, margin, negative cost and hours"
+}

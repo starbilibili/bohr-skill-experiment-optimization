@@ -1,0 +1,590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "research_question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "decision_variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "step_size": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "discrete_levels": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          },
+          "setpoint_value": {
+            "type": "number"
+          },
+          "allowed_float_low": {
+            "type": "number"
+          },
+          "allowed_float_high": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "unit",
+          "min",
+          "max",
+          "step_size"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "hard_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_anchor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "material_tolerance",
+              "equipment_range",
+              "safety_threshold",
+              "protocol_domain"
+            ]
+          },
+          "variable": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "version": {
+            "enum": [
+              "superseded",
+              "current_effective"
+            ]
+          }
+        },
+        "required": [
+          "source_anchor",
+          "quote",
+          "category",
+          "variable",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "coupled_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "coefficients": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "op": {
+            "enum": [
+              "==",
+              "!=",
+              "<",
+              "<=",
+              ">",
+              ">="
+            ]
+          },
+          "rhs": {
+            "type": "number"
+          },
+          "source_anchor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "if": {
+            "type": "object",
+            "properties": {
+              "coefficients": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "op": {
+                "enum": [
+                  "==",
+                  "!=",
+                  "<",
+                  "<=",
+                  ">",
+                  ">="
+                ]
+              },
+              "rhs": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "coefficients",
+              "op",
+              "rhs"
+            ],
+            "additionalProperties": false
+          },
+          "version": {
+            "enum": [
+              "superseded",
+              "current_effective"
+            ]
+          }
+        },
+        "required": [
+          "coefficients",
+          "op",
+          "rhs",
+          "source_anchor",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "budget_limits": {
+      "type": "object",
+      "properties": {
+        "source_anchor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_total_budget": {
+          "type": "number"
+        },
+        "max_total_hours": {
+          "type": "number"
+        },
+        "max_booking_slots": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_trials": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_required_controls": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "source_anchor",
+        "quote",
+        "max_total_budget",
+        "max_total_hours",
+        "max_booking_slots",
+        "max_trials",
+        "min_required_controls"
+      ],
+      "additionalProperties": false
+    },
+    "cost_model": {
+      "type": "object",
+      "properties": {
+        "source_anchor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "setup_fee": {
+          "type": "number"
+        },
+        "setup_hours": {
+          "type": "number"
+        },
+        "assay_fee": {
+          "type": "number"
+        },
+        "hour_rate": {
+          "type": "number"
+        },
+        "slots_per_run": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hours": {
+          "type": "object",
+          "properties": {
+            "fixed": {
+              "type": "number"
+            },
+            "coefficients": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "fixed",
+            "coefficients"
+          ],
+          "additionalProperties": false
+        },
+        "reagents": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "fixed": {
+                "type": "number"
+              },
+              "coefficients": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "unit_price": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "fixed",
+              "coefficients",
+              "unit_price",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "source_anchor",
+        "quote",
+        "currency",
+        "setup_fee",
+        "setup_hours",
+        "assay_fee",
+        "hour_rate",
+        "slots_per_run",
+        "hours",
+        "reagents"
+      ],
+      "additionalProperties": false
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "replicates": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "name",
+          "values",
+          "replicates"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "response_objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "direction": {
+            "enum": [
+              "min",
+              "max"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tolerance": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "direction",
+          "unit",
+          "method",
+          "tolerance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "search_strategy": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "latin_hypercube",
+            "box_behnken",
+            "central_composite",
+            "grid_response_surface",
+            "sequential_surrogate_ucb"
+          ]
+        },
+        "batch_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kappa": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "best": {
+                "type": "number"
+              },
+              "sigma": {
+                "type": "number"
+              },
+              "excursion": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "best",
+              "sigma"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "method",
+        "batch_size"
+      ],
+      "additionalProperties": false
+    },
+    "random_seed": {
+      "type": "integer"
+    },
+    "stopping_criteria": {
+      "type": "object",
+      "properties": {
+        "budget_cap_stop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_slot_cap_stop": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_rounds_trials_stop": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "objective_gain_tolerance_stop": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "uncertainty_stagnation_stop": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "safety_excursion_abort": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "budget_cap_stop",
+        "time_slot_cap_stop",
+        "max_rounds_trials_stop",
+        "objective_gain_tolerance_stop",
+        "uncertainty_stagnation_stop",
+        "safety_excursion_abort"
+      ],
+      "additionalProperties": false
+    },
+    "proposed_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "minItems": 1
+    },
+    "existing_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "minItems": 1
+    },
+    "allow_out_of_bounds": {
+      "const": false
+    },
+    "pilot_column_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "table_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "column": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit_column": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "column"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "identity_columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "table_id",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "research_question",
+    "hypothesis",
+    "steps",
+    "decision_variables",
+    "hard_constraints",
+    "coupled_constraints",
+    "budget_limits",
+    "cost_model",
+    "controls",
+    "response_objectives",
+    "search_strategy",
+    "random_seed",
+    "stopping_criteria"
+  ],
+  "additionalProperties": false
+}

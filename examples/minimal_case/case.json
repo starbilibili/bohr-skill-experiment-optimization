@@ -1,0 +1,45 @@
+{
+  "case_id": "synthetic-hydro",
+  "candidate_count": 3,
+  "scope": "3 versioned candidate plans, finite grid per equipment steps",
+  "resources": [
+    {
+      "file": "pilot_experiments_gb18030.csv"
+    }
+  ],
+  "rubric": [
+    {
+      "weight": 1
+    }
+  ],
+  "output_contract": {
+    "result_json": "result.json",
+    "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "type": "string"
+        },
+        "candidate_plans": {
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "partial",
+            "complete"
+          ]
+        },
+        "summary": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "case_id",
+        "candidate_plans",
+        "status",
+        "summary"
+      ]
+    }
+  }
+}
