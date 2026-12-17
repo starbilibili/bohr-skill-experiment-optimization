@@ -298,7 +298,7 @@
     "baseline_comparisons": [
       {
         "source_anchor": "A05:p1:l1-l2",
-        "quote": "prior HPLC 78 %",
+        "quote": "prior,HPLC,78,%",
         "metric": "yield",
         "value": 78,
         "text": "历史外标与本次口径相近，批次差异待核。"
@@ -391,7 +391,7 @@
         "category": "response_and_surrogate_model",
         "text": "历史外标仅供校验，预测需复测",
         "source_anchor": "A05:p1:l1-l2",
-        "quote": "prior HPLC 78 %"
+        "quote": "prior,HPLC,78,%"
       },
       {
         "id": "C03",
